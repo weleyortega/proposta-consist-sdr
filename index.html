@@ -638,7 +638,7 @@ let cur=0, tm=[], raf=[];
 const T=(f,ms)=>tm.push(setTimeout(f,ms));
 const pad=(n,l)=>String(n).padStart(l,'0');
 
-function fit(){const portrait=innerHeight>innerWidth;const k=portrait?Math.min(innerWidth/900,innerHeight/1600)*.98:Math.min(innerWidth/1600,innerHeight/900)*.96;stage.style.transform=(portrait?'rotate(90deg) ':'')+'scale('+k+')';document.body.classList.toggle('portrait',portrait)}
+function fit(){const portrait=innerHeight>innerWidth;const k=portrait?Math.min(innerWidth/900,innerHeight/1600)*.98:Math.min(innerWidth/1600,innerHeight/900)*.96;stage.style.position='fixed';stage.style.left='0';stage.style.top='0';stage.style.transformOrigin='0 0';stage.style.transform='translate('+(innerWidth/2)+'px,'+(innerHeight/2)+'px) '+(portrait?'rotate(90deg) ':'')+'scale('+k+') translate(-800px,-450px)';document.body.classList.toggle('portrait',portrait)}
 addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
 
 function count(el,from,to,dur,l,suf=''){const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(l?pad(Math.round(from+(to-from)*e),l):Math.round(from+(to-from)*e))+suf;if(p<1)raf.push(requestAnimationFrame(step))};raf.push(requestAnimationFrame(step))}
